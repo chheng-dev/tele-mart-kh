@@ -1,0 +1,37 @@
+[0;34m╔════════════════════════════════════════════╗[0m
+[0;34m║             Safe Migration Script          ║[0m
+[0;34m╚════════════════════════════════════════════╝[0m
+
+--- Enhanced Drizzle safe migration started: 2026-03-25T17:21:42+0700 ---
+LOG: Script arguments: 
+LOG: Mode: migrate
+LOG: Auto confirm: false
+LOG: Skip backup: false
+[0;34mℹ️  INFO: Verifying database connection...[0m
+[0;32m✅ SUCCESS: Database connection verified[0m
+[0;34mℹ️  INFO: Database Information:[0m
+  Host: localhost
+  Port: 5432
+  Database: tele_mart_kh_db
+  User: postgres
+
+[0;34mℹ️  INFO: pg_dump found: /opt/homebrew/bin/pg_dump[0m
+[0;34mℹ️  INFO: Creating compressed DB backup to ./db_backups/backup-20260325-172142.sql.gz ...[0m
+[0;32m✅ SUCCESS: Backup completed: ./db_backups/backup-20260325-172142.sql.gz (4.0K)[0m
+LOG: Backup file: ./db_backups/backup-20260325-172142.sql.gz
+[0;34mℹ️  INFO: Mode: Migration (db:migrate) - Will apply pending migrations with tracking[0m
+[0;34mℹ️  INFO: Found 7 migration file(s) in ./drizzle[0m
+[0;36mRecent migration files:[0m
+  📄 ./drizzle/migrations/0006_ambiguous_winter_soldier.sql (164B)
+  📄 ./drizzle/migrations/0005_brown_sentinel.sql (76B)
+  📄 ./drizzle/migrations/0004_complete_tomorrow_man.sql (539B)
+  📄 ./drizzle/migrations/0003_heavy_cammi.sql (616B)
+  📄 ./drizzle/migrations/0002_simple_satana.sql (477B)
+
+[0;34mℹ️  INFO: Running drizzle-kit migrate (config: ./drizzle.config.ts)...[0m
+LOG: Command: npx drizzle-kit migrate --config ./drizzle.config.ts
+npm warn Unknown env config "shamefully-hoist". This will stop working in the next major version of npm.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm.
+Reading config file '/Users/user/projects/ownerShip/tele-mart-kh/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣷] applying migrations...[0;31m❌ ERROR: drizzle-kit migrate failed. Check ./migration-logs/local/20260325-172142-23484-migrate.log for details. Consider restoring from backup: ./db_backups/backup-20260325-172142.sql.gz[0m

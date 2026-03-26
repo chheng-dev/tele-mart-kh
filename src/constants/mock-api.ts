@@ -18,6 +18,8 @@ export type Product = {
   id: number;
   category: string;
   updated_at: string;
+  stock: number;
+  currency: string;
 };
 
 // Mock product data store
@@ -49,7 +51,9 @@ export const fakeProducts = {
         price: parseFloat(faker.commerce.price({ min: 5, max: 500, dec: 2 })),
         photo_url: `https://api.slingacademy.com/public/sample-products/${id}.png`,
         category: faker.helpers.arrayElement(categories),
-        updated_at: faker.date.recent().toISOString()
+        updated_at: faker.date.recent().toISOString(),
+        stock: faker.number.int({ min: 0, max: 100 }),
+        currency: faker.helpers.arrayElement(['USD', 'KHR', 'USD'])
       };
     }
 

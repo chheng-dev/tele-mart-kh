@@ -1,0 +1,47 @@
+[0;34m╔════════════════════════════════════════════╗[0m
+[0;34m║             Safe Migration Script          ║[0m
+[0;34m╚════════════════════════════════════════════╝[0m
+
+--- Enhanced Drizzle safe migration started: 2026-03-25T18:03:37+0700 ---
+LOG: Script arguments: 
+LOG: Mode: migrate
+LOG: Auto confirm: true
+LOG: Skip backup: true
+[0;34mℹ️  INFO: Verifying database connection...[0m
+[0;32m✅ SUCCESS: Database connection verified[0m
+[0;34mℹ️  INFO: Database Information:[0m
+  Host: localhost
+  Port: 5432
+  Database: tele_mart_kh_db
+  User: postgres
+
+[1;33m⚠️  WARNING: Backup will be skipped (NOT RECOMMENDED for production)[0m
+[0;34mℹ️  INFO: Skipping DB backup per configuration[0m
+[0;34mℹ️  INFO: Mode: Migration (db:migrate) - Will apply pending migrations with tracking[0m
+[0;34mℹ️  INFO: Found 7 migration file(s) in ./drizzle[0m
+[0;36mRecent migration files:[0m
+  📄 ./drizzle/migrations/0006_ambiguous_winter_soldier.sql (347B)
+  📄 ./drizzle/migrations/0005_brown_sentinel.sql (315B)
+  📄 ./drizzle/migrations/0004_complete_tomorrow_man.sql (539B)
+  📄 ./drizzle/migrations/0003_heavy_cammi.sql (616B)
+  📄 ./drizzle/migrations/0002_simple_satana.sql (477B)
+
+[0;34mℹ️  INFO: Running drizzle-kit migrate (config: ./drizzle.config.ts)...[0m
+LOG: Command: NO_COLOR=1 npx drizzle-kit migrate --config ./drizzle.config.ts
+Reading config file '/Users/user/projects/ownerShip/tele-mart-kh/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully![0;32m✅ SUCCESS: Migrations applied successfully[0m
+[0;34mℹ️  INFO: Querying latest applied migrations from __drizzle_migrations table:[0m
+8|dfde4839a35d4bcc68a3224d06b12c96e7ea1c51fe8d6d13cafcf75d4a24ada9|1774432931803
+7|47967b2651c0d671e511316011e7be6ee33f64fd5709538fb936b188abe72537|1774432903052
+5|4957d5a64b119f33ac9f45f2a1fffcb1062b42dca77d0f86d3b0ce30cb4c4442|1774171043668
+4|d0d58917ca38bfa43c7d39db3001654ce3f18dafda6649b70d55290778f07c7c|1774171005566
+3|be9ad23ba1d360ba492ea6775f19907c2fd42738622b3e640fbf379018e2cf35|1774170959642
+2|40ff4c01325bcdcbb85b8f049a2b65f36cba076b00f607cd1a83546bc3e4d1b7|1774170927838
+1|191270c020b37d9d96a28ab786a4adf8de40776cc9f2b3c50c4c879d4673121b|1774170857738
+LOG: Successfully queried migrations table
+
+[0;32m✅ SUCCESS: 🎉 All operations completed successfully![0m
+[0;34mℹ️  INFO: Full log saved to: ./migration-logs/local/20260325-180337-10866-migrate.log[0m
+[0;34mℹ️  INFO: Migration script finished: 2026-03-25T18:03:38+0700[0m
+LOG: Script completed successfully

@@ -38,9 +38,9 @@ const formSchema = z.object({
   }),
   category: z.string(),
   price: z.number(),
-  description: z.string().min(10, {
-    message: 'Description must be at least 10 characters.'
-  })
+  description: z.string().optional(),
+  stock: z.number().default(0),
+  currency: z.string().default('USD')
 });
 
 export default function ProductForm({
@@ -58,7 +58,7 @@ export default function ProductForm({
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as any,
     defaultValues: defaultValues
   });
 
@@ -139,6 +139,32 @@ export default function ProductForm({
               min={0}
               step='0.01'
             />
+
+            <FormInput
+              control={form.control}
+              name='stock'
+              label='Stock'
+              placeholder='Enter stock'
+              required
+            />
+
+            <FormSelect
+              control={form.control}
+              name='currency'
+              label='Currency'
+              placeholder='Select currency'
+              required
+              options={[
+                {
+                  label: 'KHR',
+                  value: 'KHR'
+                },
+                {
+                  label: 'USD',
+                  value: 'USD'
+                }
+              ]}
+            />
           </div>
 
           <FormTextarea
@@ -146,7 +172,6 @@ export default function ProductForm({
             name='description'
             label='Description'
             placeholder='Enter product description'
-            required
             config={{
               maxLength: 500,
               showCharCount: true,

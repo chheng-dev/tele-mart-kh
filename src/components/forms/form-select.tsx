@@ -1,6 +1,5 @@
 'use client';
 
-import { FieldPath, FieldValues } from 'react-hook-form';
 import {
   FormControl,
   FormDescription,
@@ -17,6 +16,7 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import { BaseFormFieldProps, FormOption } from '@/types/base-form';
+import { FieldPath, FieldValues } from 'react-hook-form';
 
 interface FormSelectProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -59,7 +59,7 @@ function FormSelect<
             disabled={disabled}
           >
             <FormControl>
-              <SelectTrigger>
+              <SelectTrigger className='w-full'>
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
             </FormControl>
